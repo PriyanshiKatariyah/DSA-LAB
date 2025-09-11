@@ -1,0 +1,44 @@
+//5. WAP to find an element in a 1D array using linear search
+
+#include <stdio.h>
+
+int linearSearch(int arr[], int item, int size) {
+    for(int i=0; i<size; i++) {
+        if(arr[i] == item) {
+            return i;
+        }
+    }
+
+    return -1;
+}
+
+int main() {
+    printf("Priyanshi Katariyah\n");
+    printf("Roll no. : 1/24/SET/BCS/519\n");
+    printf("\n");
+
+    int size, item;
+
+    printf("Enter the size of the array : ");
+    scanf("%d", &size);
+
+    int arr[size];
+
+    printf("Enter %d elements of the array : ", size);
+    for(int i=0; i<size; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    printf("Enter the item to be searched : ");
+    scanf("%d", &item);
+
+    int idx = linearSearch(arr, item, size);
+    
+    if(idx == -1) {
+        printf("%d not found", item);
+    } else {
+        printf("%d found at index : %d", item, idx);
+    }
+
+    return 0;
+}
