@@ -1,0 +1,67 @@
+//7. WAP to implement stack data structure statically and perform following operations : push, pop, traverse (statically means with array)
+
+#include <stdio.h>
+#define MAX 100
+
+int stack[MAX], top = -1;
+
+void push(int x) {
+    if(top == MAX - 1) {
+        printf("Stack overflow!\n");
+    } else {
+        stack[++top] = x;
+        printf("%d pushed in the stack\n", x);
+    }
+}
+
+void pop() {
+    if (top == -1) {
+        printf("Stack Underflow!\n");
+    } else {
+        printf("%d popped from the stack\n", stack[top--]);
+    }
+}
+
+void traverse() {
+    if (top == -1) {
+        printf("Stack is empty\n");
+    } else {
+        printf("Stack elements (top to bottom): ");
+        for (int i = top; i >= 0; i--) {
+            printf("%d ", stack[i]);
+        }
+        printf("\n");
+    }
+}
+
+int main() {
+    printf("Priyanshi Katariyah\n");
+    printf("Roll no. : 1/24/SET/BCS/519\n");
+    printf("\n");
+    int c, item;
+
+    while(1) {
+        printf("Menu : \n 1. Push\n 2. Pop \n 3. Traverse \n 4.Exit\n");
+        printf("Enter the operation you want to perform : ");
+        scanf("%d", &c);
+        switch(c) {
+            case 1 : printf("Enter the item to be pushed : ");
+            scanf("%d", &item);
+            push(item);
+            break;
+
+            case 2 : pop();
+            break;
+
+            case 3 : traverse();
+            break;
+
+            case 4 : printf("Exiting!\n");
+            return 0;
+
+            default : printf("Inavlid choice! Please enter a valid choice.");
+        }
+    }
+
+    return 0;
+}
