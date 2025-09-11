@@ -1,0 +1,41 @@
+//2.WAP to delete an element in an array
+
+#include <stdio.h>
+
+int main() {
+    int size, idx;
+
+    printf("Priyanshi Katariyah\n");
+    printf("Roll no. : 1/24/SET/BCS/519\n");
+    printf("\n");
+
+    printf("Enter the size of the array : ");
+    scanf("%d", &size);
+
+    int arr[size];
+
+    printf("Enter %d elements of the array : ", size);
+    for(int i=0; i<size; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    printf("Enter the index to be deleted : ");
+    scanf("%d", &idx);
+
+    if(idx >= 0 && idx < size) {
+        for(int i=idx; i<size-1; i++) {
+            arr[i] = arr[i+1];
+        }
+        size--;
+    } else {
+        printf("Invalid index");
+        return 0;
+    }
+
+    printf("The array after deletion : ");
+    for(int i=0; i<size; i++) {
+        printf("%d ", arr[i]);
+    }
+
+    return 0;
+}
